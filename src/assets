@@ -1,0 +1,18 @@
+# Medical Document Scanner Assets
+
+This directory contains application assets including icons and images.
+
+## Required Assets
+
+- **icon.png**: Application icon (512x512 recommended)
+- Add any additional images or resources here
+
+## Icon Requirements
+
+For optimal display across platforms:
+- PNG format
+- 512x512 pixels minimum
+- Transparent background
+- Clear, simple design for small sizes
+
+You can generate platform-specific icons during the build process using electron-builder.

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>NLP Processor Test</title>
+</head>
+
+<body>
+    <h1>NLP Processor Test</h1>
+    <div id="output"></div>
+
+    <script src="nlpProcessor.js"></script>
+    <script>
+        const output = document.getElementById('output');
+
+        try {
+            // Test 1: Check if NLPProcessor is defined
+            output.innerHTML += '<p>✅ NLPProcessor class loaded: ' + (typeof NLPProcessor !== 'undefined') + '</p>';
+
+            // Test 2: Try to instantiate
+            const nlp = new NLPProcessor();
+            output.innerHTML += '<p>✅ NLPProcessor instantiated successfully</p>';
+
+            // Test 3: Test with sample text
+            const sampleText = "Patient Name: John Doe\nAge: 45\nMedication: Aspirin 100mg once daily for heart health";
+            const result = nlp.processText(sampleText);
+
+            output.innerHTML += '<p>✅ NLP Processing complete</p>';
+            output.innerHTML += '<p>Overall Confidence: ' + result.metadata.confidence.overall + '%</p>';
+            output.innerHTML += '<p>Patient Name: ' + (result.entities.patient.name.value || 'Not found') + ' (' + result.entities.patient.name.confidence + '%)</p>';
+            output.innerHTML += '<p>Age: ' + (result.entities.patient.age.value || 'Not found') + ' (' + result.entities.patient.age.confidence + '%)</p>';
+            output.innerHTML += '<p>Medications: ' + result.entities.medications.length + ' found</p>';
+
+            if (result.entities.medications.length > 0) {
+                const med = result.entities.medications[0];
+                output.innerHTML += '<p>  - Drug: ' + (med.drug.value || 'N/A') + ' (' + med.drug.confidence + '%)</p>';
+                output.innerHTML += '<p>  - Dosage: ' + (med.dosage.value || 'N/A') + ' (' + med.dosage.confidence + '%)</p>';
+                output.innerHTML += '<p>  - Instructions: ' + (med.instructions.value || 'N/A') + ' (' + med.instructions.confidence + '%)</p>';
+                output.innerHTML += '<p>  - Purpose: ' + (med.purpose.value || 'N/A') + ' (' + med.purpose.confidence + '%)</p>';
+            }
+
+            output.innerHTML += '<hr><pre>' + JSON.stringify(result, null, 2) + '</pre>';
+
+        } catch (error) {
+            output.innerHTML += '<p style="color: red;">❌ Error: ' + error.message + '</p>';
+            output.innerHTML += '<pre style="color: red;">' + error.stack + '</pre>';
+        }
+    </script>
+</body>
+
+</html>
